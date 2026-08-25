@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Raksha Bandhan, Di! 💖</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 5%, #420621 0%, #1c020f 50%, #080005 100%);
+      color: #fff;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+    .font-royal { font-family: 'Cinzel', serif; }
+    .font-handwriting { font-family: 'Great Vibes', cursive; }
+    
+    .gold-shimmer {
+      background: linear-gradient(120deg, #FDE68A 0%, #F59E0B 35%, #FFFBEB 50%, #F59E0B 65%, #B45309 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+    }
+    
+    @keyframes pulseThali {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.02) rotate(2deg); }
+    }
+    .thali-float { animation: pulseThali 4.5s ease-in-out infinite; }
+
+    #scratchCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.25rem;
+      cursor: crosshair;
+      z-index: 20;
+    }
+    
+    .glow-gold {
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.3);
+    }
+  </style>
+</head>
+<body class="relative overflow-x-hidden min-h-screen pb-24 selection:bg-amber-500 selection:text-black">
+
+  <!-- Background Falling Rose Petals & Stars Canvas -->
+  <canvas id="petalCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Ambient Light Orbs -->
+  <div class="fixed top-[-100px] left-1/2 -translate-x-1/2 w-[380px] h-[380px] bg-rose-600/25 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-10 right-[-80px] w-[300px] h-[300px] bg-amber-500/20 rounded-full blur-[110px] pointer-events-none -z-10"></div>
+
+  <!-- STICKY TOP APP BAR -->
+  <nav class="sticky top-0 z-40 bg-black/40 backdrop-blur-lg px-4 py-3 border-b border-amber-500/20 max-w-md mx-auto flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <span class="text-xl">🪔</span>
+      <div>
+        <h1 class="text-xs uppercase tracking-widest font-royal text-amber-300 font-bold leading-tight">Raksha Bandhan</h1>
+        <p class="text-[9px] text-rose-300/80">Only Sister Edition</p>
+      </div>
+    </div>
+    
+    <!-- Music & Blessings Controls -->
+    <div class="flex items-center gap-2">
+      <button id="musicBtn" onclick="toggleBGM()" class="p-2 rounded-full bg-white/10 active:scale-90 transition border border-white/20 text-amber-300" title="Play Festive BGM">
+        <i data-lucide="music" id="musicIcon" class="w-4 h-4"></i>
+      </button>
+      <button onclick="triggerBlessings()" class="text-xs bg-gradient-to-r from-amber-500 to-rose-600 text-white px-3 py-1.5 rounded-full font-bold active:scale-95 transition-transform flex items-center gap-1 shadow-lg shadow-rose-950/60">
+        <span>Bless</span> ✨
+      </button>
+    </div>
+  </nav>
+
+  <main class="max-w-md mx-auto px-4 relative z-10">
+
+    <!-- HERO SECTION -->
+    <header class="text-center pt-6 pb-2">
+      <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-400/30 px-3.5 py-1 rounded-full text-[11px] font-semibold text-amber-300 mb-2">
+        <span>👑 The Queen of My Life</span>
+      </div>
+
+      <!-- CHANGE SISTER'S NAME HERE -->
+      <h2 class="text-3xl font-extrabold font-royal gold-shimmer tracking-wide leading-tight">
+        HAPPY RAKSHA BANDHAN, DI! 💖
+      </h2>
+      <p class="text-xs text-rose-200/80 mt-2 px-3 leading-relaxed">
+        Bhagwan ne ek hi behan di, par pure sample pack ka ultimate edition bana kar bheja!
+      </p>
+
+      <!-- Sibling Bond Live Stats -->
+      <div class="grid grid-cols-3 gap-2 mt-5 text-center">
+        <div class="glass-card rounded-2xl p-2.5">
+          <span class="text-base font-bold text-amber-300">Infinite</span>
+          <p class="text-[9px] text-rose-200/80 uppercase mt-0.5">Moments Shared</p>
+        </div>
+        <div class="glass-card rounded-2xl p-2.5">
+          <span class="text-base font-bold text-rose-300">9999+</span>
+          <p class="text-[9px] text-rose-200/80 uppercase mt-0.5">Remote Fights</p>
+        </div>
+        <div class="glass-card rounded-2xl p-2.5">
+          <span class="text-base font-bold text-amber-300">100%</span>
+          <p class="text-[9px] text-rose-200/80 uppercase mt-0.5">Pure Love</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 4-STEP INTERACTIVE PUJA THALI -->
+    <section class="mt-7 glass-card rounded-3xl p-5 border border-amber-500/30 text-center shadow-2xl relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full mb-3">
+        <span>🌸 Virtual Puja Thali</span>
+      </div>
+
+      <div class="relative w-48 h-48 mx-auto my-2 rounded-full bg-gradient-to-tr from-amber-600 via-amber-300 to-yellow-600 p-1.5 shadow-[0_0_40px_rgba(245,158,11,0.35)] thali-float flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-[#1f030f] border-4 border-dashed border-amber-300/40 flex flex-col items-center justify-center p-3 text-center">
+          <div id="thali-display" class="transition-all duration-500">
+            <span id="thali-emoji" class="text-5xl drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]">🪔</span>
+            <p id="thali-step-title" class="text-xs font-bold text-amber-200 mt-2 font-royal tracking-wide">STEP 1: AARTI</p>
+            <p id="thali-step-desc" class="text-[10px] text-rose-200/70">Tap button below to start</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Dots -->
+      <div class="flex justify-center gap-2 my-3">
+        <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+        <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+        <span id="dot-4" class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+      </div>
+
+      <button id="ritual-action-btn" onclick="nextRitualStep()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 via-rose-600 to-amber-500 text-white font-bold text-xs uppercase tracking-wider rounded-2xl shadow-xl shadow-rose-950/60 active:scale-95 transition-all flex items-center justify-center gap-2">
+        <i data-lucide="sparkle" class="w-4 h-4"></i>
+        <span id="ritual-btn-text">1. Click To Perform Aarti 🪔</span>
+      </button>
+    </section>
+
+    <!-- SECTION 2: VIRTUAL MITHAI BUFFET -->
+    <section class="mt-9">
+      <div class="text-center mb-3">
+        <h3 class="text-base font-bold font-royal text-rose-100 flex items-center justify-center gap-2">
+          <span>Virtual Sweets Buffet</span> 🍬
+        </h3>
+        <p class="text-[11px] text-rose-300/70">Apni favorite mithai par tap karke bite lijiye!</p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 text-center">
+        <!-- Sweet 1 -->
+        <button onclick="eatMithai('Kaju Katli 💎')" class="glass-card p-3 rounded-2xl active:scale-90 transition border border-white/10 hover:border-amber-400">
+          <span class="text-3xl">🥟</span>
+          <p class="text-[10px] font-bold text-amber-200 mt-1">Kaju Katli</p>
+        </button>
+        <!-- Sweet 2 -->
+        <button onclick="eatMithai('Gulab Jamun 🍩')" class="glass-card p-3 rounded-2xl active:scale-90 transition border border-white/10 hover:border-amber-400">
+          <span class="text-3xl">🟤</span>
+          <p class="text-[10px] font-bold text-amber-200 mt-1">Gulab Jamun</p>
+        </button>
+        <!-- Sweet 3 -->
+        <button onclick="eatMithai('Rasgulla 🤍')" class="glass-card p-3 rounded-2xl active:scale-90 transition border border-white/10 hover:border-amber-400">
+          <span class="text-3xl">⚪</span>
+          <p class="text-[10px] font-bold text-amber-200 mt-1">Rasgulla</p>
+        </button>
+        <!-- Sweet 4 -->
+        <button onclick="eatMithai('Crispy Jalebi 🥨')" class="glass-card p-3 rounded-2xl active:scale-90 transition border border-white/10 hover:border-amber-400">
+          <span class="text-3xl">🍥</span>
+          <p class="text-[10px] font-bold text-amber-200 mt-1">Jalebi</p>
+        </button>
+      </div>
+      <p id="sweet-toast" class="text-center text-xs text-amber-300 font-medium mt-2.5 h-4 opacity-0 transition-opacity duration-300">Yum! 😋</p>
+    </section>
+
+    <!-- SECTION 3: SISTER'S 1-TAP SOS HOTLINE (WHATSAPP) -->
+    <section class="mt-8 glass-card rounded-3xl p-5 border border-amber-500/30">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-xl">🚨</span>
+        <h3 class="text-sm font-bold font-royal text-amber-300 uppercase tracking-wide">Sister's Emergency SOS Hotline</h3>
+      </div>
+      <p class="text-[11px] text-slate-300 mb-3.5">Bhai is always on call. Tap any button to send instant WhatsApp order:</p>
+
+      <div class="grid grid-cols-2 gap-2.5 text-left">
+        <!-- SOS 1 -->
+        <a href="https://wa.me/?text=Emergency%20Bhai!%20%F0%9F%8D%95%20Aadhi%20raat%20ko%20bhookh%20lagi%20hai%2C%20Swiggy%20sponsorship%20chahiye!" target="_blank" class="bg-white/5 hover:bg-white/10 p-2.5 rounded-xl border border-white/10 active:scale-95 transition flex items-center gap-2">
+          <span class="text-xl">🍕</span>
+          <div>
+            <h4 class="text-[11px] font-bold text-white">Craving Food</h4>
+            <p class="text-[9px] text-rose-200/70">Order Swiggy</p>
+          </div>
+        </a>
+
+        <!-- SOS 2 -->
+        <a href="https://wa.me/?text=Bhai%20jaldi%20bachao!%20%F0%9F%99%88%20Mummy%2FPapa%20daant%20rahe%20hain%2C%20cover%20story%20banao!" target="_blank" class="bg-white/5 hover:bg-white/10 p-2.5 rounded-xl border border-white/10 active:scale-95 transition flex items-center gap-2">
+          <span class="text-xl">🛡️</span>
+          <div>
+            <h4 class="text-[11px] font-bold text-white">Parent Defense</h4>
+            <p class="text-[9px] text-rose-200/70">Need Excuse</p>
+          </div>
+        </a>
+
+        <!-- SOS 3 -->
+        <a href="https://wa.me/?text=Bhai%20instant%20500%20rupaye%20GPay%20karo%20%F0%9F%A4%91%20Urgent%20shagun%20code!" target="_blank" class="bg-white/5 hover:bg-white/10 p-2.5 rounded-xl border border-white/10 active:scale-95 transition flex items-center gap-2">
+          <span class="text-xl">💸</span>
+          <div>
+            <h4 class="text-[11px] font-bold text-white">Instant Shagun</h4>
+            <p class="text-[9px] text-rose-200/70">GPay ₹500</p>
+          </div>
+        </a>
+
+        <!-- SOS 4 -->
+        <a href="https://wa.me/?text=Bhai%20mood%20kharab%20hai%20%F0%9F%A5%BA%20Chalo%20call%20pe%20aao%20rant%20sunna%20hai!" target="_blank" class="bg-white/5 hover:bg-white/10 p-2.5 rounded-xl border border-white/10 active:scale-95 transition flex items-center gap-2">
+          <span class="text-xl">🥺</span>
+          <div>
+            <h4 class="text-[11px] font-bold text-white">Mood Off</h4>
+            <p class="text-[9px] text-rose-200/70">Vent & Rant</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: NOK-JHOK SIBLING TRUTH QUIZ -->
+    <section class="mt-9">
+      <h3 class="text-base font-bold font-royal text-rose-100 mb-3 text-center">
+        Sibling Nok-Jhok Meter ⚖️
+      </h3>
+      
+      <div class="space-y-2.5">
+        <!-- Question 1 -->
+        <div class="glass-card p-3.5 rounded-2xl border border-white/10">
+          <p class="text-xs font-semibold text-white">1. Ghar me sabse zyada drama kaun karta hai?</p>
+          <div class="flex gap-2 mt-2">
+            <button onclick="answerQuiz(this, 'Obvious baat hai, tu hi! 😂')" class="flex-1 py-1.5 bg-white/10 hover:bg-rose-500/30 text-[11px] font-bold rounded-lg transition active:scale-95">Di (Sister)</button>
+            <button onclick="answerQuiz(this, 'Bhai to innocent hai bilkul! 😇')" class="flex-1 py-1.5 bg-white/10 hover:bg-rose-500/30 text-[11px] font-bold rounded-lg transition active:scale-95">Bhai (Brother)</button>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="glass-card p-3.5 rounded-2xl border border-white/10">
+          <p class="text-xs font-semibold text-white">2. Mummy ka asli favorite kaun hai?</p>
+          <div class="flex gap-2 mt-2">
+            <button onclick="answerQuiz(this, 'Mummy to sabse zyada tujhe hi support karti hai! 🤫')" class="flex-1 py-1.5 bg-white/10 hover:bg-rose-500/30 text-[11px] font-bold rounded-lg transition active:scale-95">Di</button>
+            <button onclick="answerQuiz(this, 'Bhai ka number to hamesha last aata hai! 😅')" class="flex-1 py-1.5 bg-white/10 hover:bg-rose-500/30 text-[11px] font-bold rounded-lg transition active:scale-95">Bhai</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REAL CANVAS SCRATCH CARD (GIFT REVEAL) -->
+    <section class="mt-10">
+      <div class="text-center mb-3">
+        <span class="bg-gradient-to-r from-amber-400 to-rose-400 text-black text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+          🎁 Scratch To Unlock Gift
+        </span>
+        <h3 class="text-lg font-bold font-royal text-white mt-2">Exclusive Rakhi Return Voucher</h3>
+        <p class="text-[11px] text-rose-300/80">Apni ungli se niche golden card ko scratch karein!</p>
+      </div>
+
+      <div class="relative w-full h-56 rounded-2xl overflow-hidden glow-gold border-2 border-amber-400/40">
+        <div class="w-full h-full bg-gradient-to-br from-[#2b0416] via-[#470725] to-[#120008] p-5 flex flex-col items-center justify-center text-center">
+          <span class="text-3xl animate-bounce">🛍️ 👗 💳</span>
+          <h4 class="text-base font-extrabold gold-shimmer font-royal mt-1">SPECIAL SISTER PASS</h4>
+          
+          <!-- CUSTOMIZE GIFT DETAILS HERE -->
+          <p class="text-xs text-rose-100 mt-1 leading-snug">
+            <strong>1x Favourite Outfit Shopping + Unlimited Cafe Treats!</strong>
+          </p>
+          <span class="text-[10px] text-amber-300/80 font-mono mt-2 bg-black/40 px-2 py-0.5 rounded border border-amber-400/20">
+            VALIDITY: LIFETIME | SPONSOR: YOUR BROTHER
+          </span>
+
+          <a href="https://wa.me/?text=Thank%20you%20so%20much%20Bhai!%20Maine%20apna%20Rakhi%20gift%20voucher%20claim%20kar%20liya%20hai%20%F0%9F%A5%B0%F0%9F%8E%81%20Shopping%20kab%20chal%20rahe%20hain%3F" target="_blank" class="mt-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] py-1.5 px-4 rounded-xl flex items-center gap-1.5 shadow-lg active:scale-95">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            Claim on WhatsApp 📲
+          </a>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- SECTION 6: OFFICIAL CERTIFICATE OF EXCELLENCE -->
+    <section class="mt-10">
+      <div class="glass-card rounded-3xl p-6 border-2 border-amber-400/40 text-center relative overflow-hidden">
+        <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-400/40 mx-auto flex items-center justify-center text-amber-300 text-2xl mb-2">
+          🏆
+        </div>
+        <p class="text-[10px] uppercase font-bold text-amber-400 tracking-widest font-royal">Official Certificate of Honour</p>
+        <h4 class="text-lg font-extrabold gold-shimmer font-royal mt-1">WORLD'S BEST SISTER AWARD</h4>
+        
+        <p class="text-xs text-slate-200 mt-2.5 leading-relaxed italic">
+          "This certificate is proudly awarded to my only sister for outstanding patience, top-tier advice, infinite love, and for handling the world's most troublesome brother."
+        </p>
+
+        <div class="mt-5 pt-3 border-t border-amber-400/20 flex justify-between items-center text-[11px]">
+          <div class="text-left">
+            <span class="text-slate-400 block text-[9px]">ISSUED BY:</span>
+            <span class="font-bold text-amber-300 font-royal">Your Brother 👦🏻</span>
+          </div>
+          <div class="text-right">
+            <span class="text-slate-400 block text-[9px]">SEAL OF APPROVAL:</span>
+            <span class="font-bold text-rose-300">100% Unbreakable 💖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EMOTIONAL CLOSING NOTE -->
+    <section class="mt-10 text-center pb-6">
+      <p class="font-handwriting text-3xl text-amber-300">Always together, always proud...</p>
+      <p class="text-xs text-slate-300 leading-relaxed italic mt-2 px-4">
+        "No matter where life takes us, remember you have a brother who will stand behind you through every storm and celebrate every win."
+      </p>
+      <p class="text-xs font-bold text-amber-300 font-royal tracking-widest mt-4 uppercase">
+        — Love You Forever, Di ❤️
+      </p>
+    </section>
+
+    <footer class="text-center text-[10px] text-slate-500">
+      Crafted with pure sibling love for Raksha Bandhan 🌸
+    </footer>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    // HAPTIC VIBRATION (If supported on mobile)
+    function triggerHaptic() {
+      if (navigator.vibrate) navigator.vibrate(35);
+    }
+
+    // 1. SYNTHESIS AUDIO ENGINE (Built-in Flute & Chimes)
+    let audioCtx = null;
+    let isPlayingBGM = false;
+    let bgmInterval = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.3) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playFestiveBellSound() {
+      triggerHaptic();
+      playTone(587.33, 'triangle', 0.4);
+      setTimeout(() => playTone(880, 'sine', 0.5), 100);
+      setTimeout(() => playTone(1174.66, 'sine', 0.6), 200);
+    }
+
+    // Peaceful Festive Indian Scale Melody (Raga Bhupali notes)
+    const melodyNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 587.33];
+    let noteIdx = 0;
+
+    function toggleBGM() {
+      triggerHaptic();
+      const icon = document.getElementById('musicIcon');
+      if (isPlayingBGM) {
+        clearInterval(bgmInterval);
+        isPlayingBGM = false;
+        icon.setAttribute('data-lucide', 'music');
+      } else {
+        isPlayingBGM = true;
+        icon.setAttribute('data-lucide', 'volume-2');
+        playTone(melodyNotes[0], 'sine', 0.6);
+        bgmInterval = setInterval(() => {
+          noteIdx = (noteIdx + 1) % melodyNotes.length;
+          playTone(melodyNotes[noteIdx], 'sine', 0.8);
+        }, 600);
+      }
+      lucide.createIcons();
+    }
+
+    // 2. PUJA THALI LOGIC
+    let currentStep = 1;
+    function nextRitualStep() {
+      playFestiveBellSound();
+      triggerBlessings();
+
+      const emojiElem = document.getElementById('thali-emoji');
+      const titleElem = document.getElementById('thali-step-title');
+      const descElem = document.getElementById('thali-step-desc');
+      const btnText = document.getElementById('ritual-btn-text');
+
+      if (currentStep === 1) {
+        currentStep = 2;
+        emojiElem.innerText = "🔴";
+        titleElem.innerText = "STEP 2: TILAK & CHAWAL";
+        descElem.innerText = "Applying auspicious Tilak";
+        btnText.innerText = "2. Apply Tilak & Akshat 🔴";
+        document.getElementById('dot-2').classList.replace('bg-white/20', 'bg-amber-400');
+      } else if (currentStep === 2) {
+        currentStep = 3;
+        emojiElem.innerText = "🏵️";
+        titleElem.innerText = "STEP 3: TIE THE RAKHI";
+        descElem.innerText = "Tying the sacred golden thread";
+        btnText.innerText = "3. Tie The Rakhi Thread 🏵️";
+        document.getElementById('dot-3').classList.replace('bg-white/20', 'bg-amber-400');
+      } else if (currentStep === 3) {
+        currentStep = 4;
+        emojiElem.innerText = "🍬";
+        titleElem.innerText = "STEP 4: SWEET CELEBRATION";
+        descElem.innerText = "Feeding favourite Kaju Katli";
+        btnText.innerText = "4. Feed Mithai & Take Blessings 🍬";
+        document.getElementById('dot-4').classList.replace('bg-white/20', 'bg-amber-400');
+      } else {
+        emojiElem.innerText = "💖";
+        titleElem.innerText = "RITUAL COMPLETED!";
+        descElem.innerText = "May your bond stay blessed forever!";
+        btnText.innerText = "✨ Ritual Completed! Love You Di! ✨";
+        triggerMassiveConfetti();
+      }
+    }
+
+    // 3. MITHAI EATING SIMULATOR
+    function eatMithai(sweetName) {
+      triggerHaptic();
+      playTone(650, 'triangle', 0.2);
+      setTimeout(() => playTone(850, 'sine', 0.3), 80);
+
+      const toast = document.getElementById('sweet-toast');
+      toast.innerText = `Aapne khayi: ${sweetName}! Bohot meethi hai 😋`;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2500);
+      triggerBlessings();
+    }
+
+    // 4. NOK-JHOK QUIZ POPUP
+    function answerQuiz(btn, reply) {
+      triggerHaptic();
+      playTone(500, 'sine', 0.15);
+      btn.parentElement.innerHTML = `<p class="text-xs text-amber-300 font-bold mt-1 text-center animate-pulse">${reply}</p>`;
+    }
+
+    // 5. CANVAS SCRATCH CARD
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const ctx = scratchCanvas.getContext('2d');
+    let isDrawing = false;
+
+    function initScratchCard() {
+      const rect = scratchCanvas.getBoundingClientRect();
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#D97706');
+      grad.addColorStop(0.5, '#FDE68A');
+      grad.addColorStop(1, '#B45309');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      ctx.fillStyle = '#451a03';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ UNGLI SE SCRATCH KAREIN ✨', rect.width / 2, rect.height / 2 + 5);
+    }
+
+    function scratch(e) {
+      if (!isDrawing) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      playTone(320 + Math.random() * 150, 'sine', 0.04);
+    }
+
+    scratchCanvas.addEventListener('mousedown', () => isDrawing = true);
+    scratchCanvas.addEventListener('mouseup', () => isDrawing = false);
+    scratchCanvas.addEventListener('mousemove', scratch);
+
+    scratchCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
+    scratchCanvas.addEventListener('touchend', () => isDrawing = false);
+    scratchCanvas.addEventListener('touchmove', scratch);
+
+    window.addEventListener('load', initScratchCard);
+    window.addEventListener('resize', initScratchCard);
+
+    // 6. CONFETTI ANIMATIONS
+    function triggerBlessings() {
+      confetti({
+        particleCount: 35,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#F59E0B', '#EC4899', '#FFF']
+      });
+    }
+
+    function triggerMassiveConfetti() {
+      const end = Date.now() + 2 * 1000;
+      (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#f59e0b', '#ec4899', '#fbbf24'] });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#f59e0b', '#ec4899', '#fbbf24'] });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    }
+
+    // 7. BACKGROUND FALLING PETALS CANVAS
+    const pCanvas = document.getElementById('petalCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let petals = [];
+
+    function resizePetals() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetals);
+    resizePetals();
+
+    for (let i = 0; i < 24; i++) {
+      petals.push({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        r: Math.random() * 3.5 + 2,
+        d: Math.random() * 0.9 + 0.5,
+        color: ['rgba(244, 63, 94, 0.4)', 'rgba(251, 191, 36, 0.35)', 'rgba(253, 230, 138, 0.3)'][Math.floor(Math.random() * 3)]
+      });
+    }
+
+    function drawPetals() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      petals.forEach(p => {
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fillStyle = p.color;
+        pCtx.fill();
+        p.y += p.d;
+        p.x += Math.sin(p.y * 0.015);
+        if (p.y > pCanvas.height) {
+          p.y = -10;
+          p.x = Math.random() * pCanvas.width;
+        }
+      });
+      requestAnimationFrame(drawPetals);
+    }
+    drawPetals();
+  </script>
+</body>
+</html>
